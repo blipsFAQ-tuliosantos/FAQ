@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Fluxos - FAQ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <button id="toggleTheme" class="theme-toggle">🌙</button> 
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="card login-container">
+            <h2>ACESSO FLUXOS</h2> 
+            
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Usuário (Ex: admin)" required>
+                <input type="password" id="password" placeholder="Senha (Ex: admin)" required>
+                
+                <p id="login-error" class="error-message"></p>
+                
+                <button type="submit" class="card-btn active">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="sector-selection-screen" class="oculto">
+        </div>
+
+    <div id="app-container" class="oculto">
+        <div class="sidebar">
+            <h2>FAQ INSTALAÇÃO</h2>
+            <div id="menu-area-content">
+                </div>
+        </div>
+
+        <div class="main-content">
+            <div id="conteudo">
+                </div>
+        </div>
+    </div>
+
+    <script src="js/java.js"></script>
+
+</body>
+</html>

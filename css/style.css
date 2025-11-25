@@ -1,0 +1,518 @@
+/* ================================================= */
+/* CONFIGURAÇÃO BASE E TRANSITIONS GERAIS */
+/* ================================================= */
+body {
+    margin: 0;
+    padding: 0;
+    background: #f3f3f3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.4s ease, color 0.4s ease; 
+    color: #333;
+}
+
+/* ================================================= */
+/* TELA DE LOGIN / SELEÇÃO DE SETOR (CONTAINER GERAL) */
+/* ================================================= */
+#login-screen, #sector-selection-screen, #app-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f3f3f3;
+    padding: 20px;
+    transition: opacity 0.4s ease; 
+    box-sizing: border-box; 
+}
+
+/* Container que define a largura da tela de LOGIN (Minimalista) */
+.login-container {
+    max-width: 300px; 
+    width: 90%;
+    text-align: center; 
+}
+
+/* Garante que o container da tela de seleção de setor use a largura correta para os cards */
+#sector-selection-screen .login-container {
+    max-width: 900px;
+    width: 95%;
+    text-align: center; 
+}
+
+/* ------------------------------------------------ */
+/* ESTILO PARA O TÍTULO E A LINHA SEPARADORA #FCBA28 */
+/* ------------------------------------------------ */
+.login-container h2 {
+    font-size: 24px;
+    margin-bottom: 5px; 
+    color: #333;
+    padding: 0; 
+    text-align: center; 
+}
+
+.login-container h2::after {
+    content: '';
+    display: block;
+    width: 100%; 
+    height: 3px;
+    background-color: #FCBA28; 
+    margin: 10px auto 25px auto; 
+    border-radius: 2px;
+}
+/* ------------------------------------------------ */
+
+/* Estilos de input e botão na tela de Login */
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #FCBA28;
+    outline: none;
+}
+
+/* AJUSTE FINAL DO BOTÃO ENTRAR: Largura de conteúdo e centralizado */
+.login-container form .card-btn.active {
+    margin-top: 15px;
+    font-size: 16px;
+    padding: 12px 30px; /* Padding extra para visual melhor */
+    
+    /* Permite que o botão use a largura do conteúdo (ENTRAR) e seja centralizado pelo text-align: center do pai */
+    display: inline-block; 
+    width: auto; 
+}
+
+.error-message {
+    color: #E53935; 
+    font-weight: 600;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ================================================= */
+/* TELA DE SELEÇÃO DE SETOR (CARDS) */
+/* ================================================= */
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 15px;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+.sector-card {
+    padding: 15px 10px; 
+    cursor: pointer;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    background-color: #ffffff;
+    min-width: 100px; 
+}
+
+.sector-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.15);
+    background-color: #f7f7f7;
+}
+
+.sector-card h3 {
+    font-size: 13px; 
+    color: #000000;
+    margin: 8px 0 0 0;
+    line-height: 1.2;
+}
+
+.sector-card .icon {
+    font-size: 28px; 
+}
+
+@media (max-width: 768px) {
+    .sector-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    #sector-selection-screen .login-container {
+        max-width: 400px;
+    }
+}
+
+
+/* ================================================= */
+/* TELA DE APLICATIVO PRINCIPAL */
+/* ================================================= */
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #ffffff;
+    padding: 20px; 
+    border-radius: 0 16px 16px 0;
+    box-shadow: 2px 0px 12px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: background 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 18px; 
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #222;
+    padding-left: 5px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+}
+
+.sidebar .logout-btn {
+    margin-top: auto; 
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+.sidebar .logout-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Menu Items (Botões) */
+.menu-item {
+    padding: 10px 15px; 
+    margin-bottom: 5px; 
+    font-size: 15px; 
+    font-weight: 500;
+    
+    background-color: #ffffff;
+    border-radius: 10px; 
+    color: #222;
+    box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.08); 
+    transition: 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+    display: block; 
+    text-decoration: none; 
+}
+
+.menu-item:hover {
+    transform: translateX(4px); 
+    background-color: #f7f7f7;
+}
+
+/* Aba ativa */
+.menu-item.active {
+    background-color: #000000;
+    color: #FCBA28;
+    font-weight: 600;
+    transform: translateX(4px);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Área Principal */
+.main-content {
+    margin-left: 300px;
+    padding: 30px;
+    max-width: 800px; 
+}
+
+/* Cartões de Conteúdo */
+.card {
+    background-color: #ffffff;
+    padding: 18px 22px; 
+    margin: 15px 0; 
+    border-radius: 12px; 
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.08); 
+    transition: 0.2s ease-in-out, background 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-1px); 
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.12); 
+}
+
+.card-alerta-erro {
+    border: 3px solid #E53935; 
+    background-color: #FFEBEE !important; 
+    box-shadow: 0 0 10px rgba(229, 57, 53, 0.5) !important;
+}
+
+.card-mini, .card-time {
+    background: #fff;
+    padding: 15px; 
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    margin: 10px 0; 
+}
+
+.card-mini h3, .card-time h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.card-time ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+    font-size: 14px;
+}
+.card-time li {
+    margin-bottom: 3px;
+}
+
+
+/* Botão Dark Mode */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #fff;
+    border: none;
+    font-size: 20px; 
+    padding: 10px 14px;
+    border-radius: 10px; 
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1); 
+    transition: 0.25s ease-in-out;
+    z-index: 1000;
+}
+
+/* ================================================= */
+/* HIERARQUIA / FLUXO DE DECISÃO */
+/* ================================================= */
+
+.hierarquia {
+    margin: 8px 0; 
+    padding: 0;
+}
+
+.card-btn {
+    background: #ffffff;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.08); 
+    cursor: pointer;
+    text-align: left;
+    
+    font-size: 15px; 
+    font-weight: 500; 
+    
+    transition: 0.3s;
+    display: block; 
+    width: 100%;
+    padding: 12px 15px; 
+    margin: 8px 0; 
+}
+
+.card-btn:hover {
+    background: #f5f5f5;
+    transform: none; 
+}
+
+.hierarquia .card-btn.menu-item.active {
+    background-color: #000000;
+    color: #FCBA28;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Botões de sub-nível (Gestores/Fases) */
+.card-btn.sub {
+    margin-left: 15px; 
+    width: calc(100% - 15px);
+    background: #fafafa;
+    color: #333;
+}
+
+.card-btn.sub.active {
+    background-color: #000000; 
+    color: #FCBA28; 
+    font-weight: 600;
+    transform: none;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nivel {
+    padding-left: 15px; 
+    margin-top: -3px; 
+}
+
+/* Fluxo de Decisão (SIM/NÃO) */
+.botoes-fluxo {
+    display: flex;
+    gap: 10px; 
+    margin-top: 10px; 
+}
+
+.botoes-fluxo-mini .card-btn.mini {
+    flex-grow: 0; 
+    width: 80px; 
+    text-align: center;
+    padding: 10px 5px; 
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.botoes-fluxo .card-btn.active {
+    background-color: #000000; 
+    color: #FCBA28; 
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2); 
+    transform: none;
+}
+
+.flow-arrow {
+    margin: 15px 0;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.flow-arrow p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333; 
+    margin: 0;
+}
+
+/* ================================================= */
+/* CLASSES ESSENCIAIS PARA FUNCIONALIDADE E TRANSIÇÃO */
+/* ================================================= */
+
+.oculto {
+    display: none !important; 
+}
+
+.fade-out {
+    opacity: 0 !important; 
+    pointer-events: none; 
+}
+
+/* ================================================= */
+/* DARK MODE */
+/* ================================================= */
+
+body.dark-mode {
+    background: #1a1a1a;
+    color: #f0f0f0;
+}
+
+body.dark-mode #login-screen, 
+body.dark-mode #sector-selection-screen {
+    background-color: #1a1a1a;
+}
+/* Cores do Login no Dark Mode */
+body.dark-mode .login-container h2 {
+    color: #f0f0f0;
+}
+
+body.dark-mode input[type="text"], 
+body.dark-mode input[type="password"] {
+    background: #333;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* Cores dos Cards de Setor */
+body.dark-mode .sector-card {
+    background-color: #222;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .sector-card:hover {
+    background-color: #2c2c2c;
+}
+
+body.dark-mode .sector-card h3 {
+    color: #f0f0f0;
+}
+
+/* Sidebar e Menu no Dark Mode */
+body.dark-mode .sidebar {
+    background: #111;
+    box-shadow: 2px 0px 12px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .sidebar h2 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .menu-item {
+    background: #222;
+    color: #f0f0f0;
+    box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .menu-item:hover {
+    background: #2c2c2c;
+}
+
+body.dark-mode .menu-item.active {
+    background: #000;
+    color: #FCBA28;
+}
+
+body.dark-mode .logout-btn {
+    background-color: #333 !important;
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .logout-btn:hover {
+    background-color: #444 !important;
+}
+
+/* Conteúdo Principal no Dark Mode */
+body.dark-mode .card {
+    background: #222;
+    color: #f0f0f0;
+    box-shadow: 0 0 12px rgba(0,0,0,0.45);
+}
+
+body.dark-mode .card-alerta-erro {
+    background-color: #451a1a !important; 
+    border-color: #FF5252 !important;
+    color: #f0f0f0;
+}
+
+body.dark-mode .contato-rapido {
+    color: #FCBA28;
+}
+
+/* Hierarquia e Fluxo no Dark Mode */
+body.dark-mode .card-btn { background: #222; color: #eee; }
+body.dark-mode .card-btn:hover { background: #333; }
+body.dark-mode .card-btn.sub { background: #1c1c1c; }
+body.dark-mode .card-btn.sub:hover { background: #333; }
+
+body.dark-mode .card-btn.sub.active {
+    background: #000;
+    color: #FCBA28;
+}
+
+body.dark-mode .card-mini, 
+body.dark-mode .card-time { 
+    background: #222; 
+    color: #fff; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.45);
+}
+
+body.dark-mode h2, body.dark-mode h3 { color: #f0f0f0; }
+
+body.dark-mode .botoes-fluxo .card-btn.active {
+    background-color: #000000; 
+    color: #FCBA28; 
+}
+
+body.dark-mode .flow-arrow p {
+    color: #FCBA28; 
+}
